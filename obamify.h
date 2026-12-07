@@ -129,10 +129,10 @@ static int obm__min(int x, int y) { return x < y ? x : y; }
 static int obm__max(int x, int y) { return x > y ? x : y; }
 
 static uint32_t obm__clrdist_sq(uint32_t clr1, uint32_t clr2) {
-    /* imagemagick weights */
-    int16_t r = (obm_r(clr1) - obm_r(clr2)) * 77 / 255;
-    int16_t g = (obm_g(clr1) - obm_g(clr2)) * 153 / 255;
-    int16_t b = (obm_b(clr1) - obm_b(clr2)) * 26 / 255;
+    /* basic rgb eucdist works fine */
+    int16_t r = (obm_r(clr1) - obm_r(clr2));
+    int16_t g = (obm_g(clr1) - obm_g(clr2));
+    int16_t b = (obm_b(clr1) - obm_b(clr2));
     return r * r + g * g + b * b;
 }
 
@@ -194,7 +194,7 @@ static bool obm__next(
         );
         if (obm__clrdist_sq(src[i1], tgt[i1])
             + obm__clrdist_sq(src[i2], tgt[i2])
-            >= clrdist_sq
+            <= clrdist_sq
         ) { continue; }
         cost = config->c * clrdist_sq + config->d * dist_sq;
         if (cost < mincost || mincost == 0) {

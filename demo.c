@@ -112,7 +112,7 @@ int main(int argc, char **argv) {
     event.type = SDL_EVENT_DROP_FILE;
     event.drop.data = "images/source.png";
     SDL_PushEvent(&event);
-    
+
     /* mainloop */
     running = 1;
     while (running) {
