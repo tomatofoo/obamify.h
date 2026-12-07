@@ -297,6 +297,7 @@ OBM_DEF bool obm_next(
     return true;
 }
 
+
 #endif // OBAMIFY_H_IMPLEMENTATION
 #endif // INCLUDE_OBAMIFY_H
 
