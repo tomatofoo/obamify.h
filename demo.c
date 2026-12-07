@@ -87,7 +87,7 @@ int main(int argc, char **argv) {
     obm_config config = {
         .c = 1,
         .d = 1,
-        .maxdist = 50,
+        .maxdist = 20,
     };
     obm_data *data = obm_new(srcbuf, srcbuf, W, H);
     
