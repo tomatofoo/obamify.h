@@ -245,8 +245,7 @@ OBM_DEF bool obm_adhoc(
     size_t n,
     obm_swap *swap
 ) {
-    obm_swap sw;
-    if (swap == NULL) { swap = &sw; }
+    if (swap == NULL) { return false; }
     if (!obm__next(&config, src, tgt, NULL, w, h, w * h, n, swap)) {
         return false;
     }

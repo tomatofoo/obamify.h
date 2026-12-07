@@ -20,6 +20,7 @@ static bool running;
 
 
 int main(int argc, char **argv) {
+    /* init */
     if (!SDL_Init(SDL_INIT_VIDEO)) {
         SDL_LogError(
             SDL_LOG_CATEGORY_ERROR,
@@ -70,7 +71,8 @@ int main(int argc, char **argv) {
         return 1;
     }
     SDL_DestroySurface(surf);
-
+    
+    /* pixel access */
     uint32_t *tgtbuf = tgt->pixels;
     uint32_t *srcbuf = src->pixels;
     if (srcbuf == NULL || tgtbuf == NULL) {
@@ -80,19 +82,20 @@ int main(int argc, char **argv) {
         );
         return 1;
     }
-
+    
+    /* obamify init */
     obm_config config = {
         .c = 1,
         .d = 1,
         .maxdist = 50,
     };
     obm_data *data = obm_new(srcbuf, srcbuf, W, H);
-
+    
+    /* mainloop */
     running = 1;
     SDL_Event event;
-    int x;
-    int y;
     while (running) {
+        /* event loop */
         while (SDL_PollEvent(&event)) {
             switch (event.type) {
                 case SDL_EVENT_QUIT:
