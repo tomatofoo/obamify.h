@@ -76,19 +76,17 @@ int main(int argc, char **argv) {
         return 1;
     }
 
-    SDL_Surface *surf = IMG_Load("images/obama.png");
     SDL_Surface *src = NULL;
-    SDL_Surface *tgt = SDL_ConvertSurface(surf, SDL_PIXELFORMAT_ARGB8888);
+    SDL_Surface *tgt = load("images/obama.png");;
     if (tgt == NULL) {
         SDL_DestroyWindow(window);
         SDL_LogError(
             SDL_LOG_CATEGORY_VIDEO,
-            "Failed to convert surface: %s",
+            "Failed to load image: %s",
             SDL_GetError()
         );
         return 1;
     }
-    SDL_DestroySurface(surf);
     
     /* pixel access */
     uint32_t *tgtbuf = tgt->pixels;
@@ -168,6 +166,7 @@ int main(int argc, char **argv) {
         for (size_t i = 0; i < 1e2; i++) {
             obm_next(config, data, tgtbuf, N, NULL);
         }
+        SDL_ClearSurface(surface, 0, 0, 0, 1);
         SDL_BlitSurfaceScaled(src, NULL, surface, NULL, SDL_SCALEMODE_NEAREST);
         SDL_UpdateWindowSurface(window);
     }
