@@ -104,7 +104,7 @@ int main(int argc, char **argv) {
     obm_config config = {
         .c = 1,
         .d = 1,
-        .maxdist = 20,
+        .maxdist = W / 4
     };
     obm_data *data = NULL;
 
