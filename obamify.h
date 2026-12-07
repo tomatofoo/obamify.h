@@ -211,6 +211,8 @@ static bool obm__next(
 
 /* api implementations */
 OBM_DEF obm_data *obm_new(uint32_t *src, uint32_t *dst, int w, int h) {
+    if (src == NULL) { return NULL; }
+    if (dst == NULL) { return NULL; }
     obm_data *data = obm_malloc(sizeof(obm_data));
     if (data == NULL) { return NULL; }
     if (w > OBM_INT_MAX / h) { return NULL; }
@@ -225,6 +227,7 @@ OBM_DEF obm_data *obm_new(uint32_t *src, uint32_t *dst, int w, int h) {
 }
 
 OBM_DEF void obm_destroy(obm_data *data) {
+    if (data == NULL) { return; }
     obm_free(data->pos);
     obm_free(data);
 }
@@ -232,6 +235,7 @@ OBM_DEF void obm_destroy(obm_data *data) {
 OBM_DEF uint32_t *obm_hungarian(
     obm_config config, obm_data *data, uint32_t *tgt
 ) {
+    if (data == NULL) { return NULL; }
     return NULL;
 
     return data->dst;
@@ -245,6 +249,8 @@ OBM_DEF bool obm_adhoc(
     size_t n,
     obm_swap *swap
 ) {
+    if (src == NULL) { return false; }
+    if (tgt == NULL) { return false; }
     if (swap == NULL) { return false; }
     if (!obm__next(&config, src, tgt, NULL, w, h, w * h, n, swap)) {
         return false;
@@ -260,6 +266,8 @@ OBM_DEF bool obm_next(
     size_t n,
     obm_swap *swap
 ) {
+    if (data == NULL) { return false; }
+    if (tgt == NULL) { return false; }
     if (data->pos == NULL) { /* on first iteration */
         data->pos = obm_malloc(sizeof(size_t) * data->a);
         if (data->pos == NULL) { return false; }

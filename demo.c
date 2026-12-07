@@ -1,4 +1,5 @@
 #include "SDL3/SDL.h"
+#include "SDL3_image/SDL_image.h"
 
 #define OBAMIFY_H_IMPLEMENTATION
 #include "obamify.h"
@@ -6,8 +7,8 @@
 
 
 #define APPNAME "obamify.h demo"
-#define WIDTH 640
-#define HEIGHT 640
+#define WIDTH 768
+#define HEIGHT 768
 #define FLAGS 0
 
 #define W 256
@@ -18,6 +19,32 @@ static SDL_Window *window;
 static SDL_Surface *surface;
 static bool running;
 
+
+SDL_Surface *load(const char *path) {
+    SDL_Surface *src = IMG_Load(path);
+    SDL_Surface *surf = SDL_ScaleSurface(src, W, H, SDL_SCALEMODE_NEAREST);
+    if (surf == NULL) {
+        SDL_LogError(
+            SDL_LOG_CATEGORY_VIDEO,
+            "Failed to scale surface: %s",
+            SDL_GetError()
+        );
+        return NULL;
+    }
+    SDL_DestroySurface(src);
+    src = SDL_ConvertSurface(surf, SDL_PIXELFORMAT_ARGB8888);
+    if (src == NULL) {
+        SDL_LogError(
+            SDL_LOG_CATEGORY_VIDEO,
+            "Failed to convert surface: %s",
+            SDL_GetError()
+        );
+        return NULL;
+    }
+    SDL_DestroySurface(surf);
+
+    return src;
+}
 
 int main(int argc, char **argv) {
     /* init */
@@ -40,6 +67,7 @@ int main(int argc, char **argv) {
     }
     surface = SDL_GetWindowSurface(window);
     if (surface == NULL) {
+        SDL_DestroyWindow(window);
         SDL_LogError(
             SDL_LOG_CATEGORY_VIDEO,
             "Failed to get window surface: %s",
@@ -48,21 +76,11 @@ int main(int argc, char **argv) {
         return 1;
     }
 
-    SDL_Surface *surf;
-    surf = SDL_LoadPNG("images/source.png");
-    SDL_Surface *src = SDL_ConvertSurface(surf, SDL_PIXELFORMAT_ARGB8888);
-    if (src == NULL) {
-        SDL_LogError(
-            SDL_LOG_CATEGORY_VIDEO,
-            "Failed to convert surface: %s",
-            SDL_GetError()
-        );
-        return 1;
-    }
-    SDL_DestroySurface(surf);
-    surf = SDL_LoadPNG("images/obama.png");
+    SDL_Surface *surf = IMG_Load("images/obama.png");
+    SDL_Surface *src = NULL;
     SDL_Surface *tgt = SDL_ConvertSurface(surf, SDL_PIXELFORMAT_ARGB8888);
     if (tgt == NULL) {
+        SDL_DestroyWindow(window);
         SDL_LogError(
             SDL_LOG_CATEGORY_VIDEO,
             "Failed to convert surface: %s",
@@ -74,8 +92,9 @@ int main(int argc, char **argv) {
     
     /* pixel access */
     uint32_t *tgtbuf = tgt->pixels;
-    uint32_t *srcbuf = src->pixels;
-    if (srcbuf == NULL || tgtbuf == NULL) {
+    if (tgtbuf == NULL) {
+        SDL_DestroySurface(tgt);
+        SDL_DestroyWindow(window);
         SDL_LogError(
             SDL_LOG_CATEGORY_VIDEO,
             "Failed to access surface"
@@ -89,17 +108,57 @@ int main(int argc, char **argv) {
         .d = 1,
         .maxdist = 20,
     };
-    obm_data *data = obm_new(srcbuf, srcbuf, W, H);
+    obm_data *data = NULL;
+
+    SDL_Event event;
+    event.type = SDL_EVENT_DROP_FILE;
+    event.drop.data = "images/source.png";
+    SDL_PushEvent(&event);
     
     /* mainloop */
     running = 1;
-    SDL_Event event;
     while (running) {
         /* event loop */
         while (SDL_PollEvent(&event)) {
             switch (event.type) {
                 case SDL_EVENT_QUIT:
                     running = 0;
+                    break;
+                case SDL_EVENT_DROP_FILE:
+                    obm_destroy(data);
+                    SDL_DestroySurface(src);
+                    src = load(event.drop.data);
+                    if (src == NULL) {
+                        SDL_DestroySurface(tgt);
+                        SDL_DestroyWindow(window);
+                        SDL_LogError(
+                            SDL_LOG_CATEGORY_VIDEO,
+                            "Failed to load image: %s",
+                            SDL_GetError()
+                        );
+                        return 1;
+                    }
+                    if (src->pixels == NULL) {
+                        SDL_DestroySurface(src);
+                        SDL_DestroySurface(tgt);
+                        SDL_DestroyWindow(window);
+                        SDL_LogError(
+                            SDL_LOG_CATEGORY_VIDEO,
+                            "Failed to access surface"
+                        );
+                        return 1;
+                    }
+                    data = obm_new(src->pixels, src->pixels, W, H);
+                    if (data == NULL) {
+                        SDL_DestroySurface(src);
+                        SDL_DestroySurface(tgt);
+                        SDL_DestroyWindow(window);
+                        SDL_LogError(
+                            SDL_LOG_CATEGORY_ERROR,
+                            "Failed to create data"
+                        );
+                        return 1;
+                    }
                     break;
                 default:
                     break;
@@ -117,5 +176,7 @@ int main(int argc, char **argv) {
     SDL_DestroySurface(src);
     SDL_DestroySurface(tgt);
     SDL_DestroyWindow(window);
+
+    return 0;
 }
 
