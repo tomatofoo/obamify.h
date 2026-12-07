@@ -137,9 +137,8 @@ static uint32_t obm__clrdist_sq(uint32_t clr1, uint32_t clr2) {
 }
 
 static uint64_t obm__dist_sq(size_t i1, size_t i2, int w, int h) {
-    int d = i1 - i2;
-    int y = d / w;
-    int x = d % w;
+    int y = obm_y(i1) - obm_y(i2);
+    int x = obm_x(i1) - obm_x(i2);
     return x * x + y * y;
 }
 
