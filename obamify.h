@@ -152,6 +152,7 @@ static bool obm__next(
     size_t n,
     obm_swap *swap
 ) {
+    /* FIXME: figure out why the same src and tgt images still morph the src */
     size_t i1 = obm_rand() % a;
     size_t i2;
     uint32_t clrdist_sq;
