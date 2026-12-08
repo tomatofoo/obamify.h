@@ -13,7 +13,7 @@
 
 #define W 256
 #define H 256
-#define N 1e2
+#define N 1e1
 
 static SDL_Window *window;
 static SDL_Surface *surface;
@@ -104,7 +104,7 @@ int main(int argc, char **argv) {
     obm_config config = {
         .c = 1,
         .d = 1,
-        .maxdist = W / 4
+        .maxdist = W / 8
     };
     obm_data *data = NULL;
 
