@@ -136,9 +136,9 @@ static uint32_t obm__clrdist_sq(uint32_t clr1, uint32_t clr2) {
     return r * r + g * g + b * b;
 }
 
-static uint64_t obm__dist_sq(size_t i1, size_t i2, int w) {
-    int y = obm_y(i1, w) - obm_y(i2, w);
-    int x = obm_x(i1, w) - obm_x(i2, w);
+static uint64_t obm__dist_sq(int x1, int y1, int x2, int y2) {
+    int y = y1 - y2;
+    int x = x1 - x2;
     return x * x + y * y;
 }
 
@@ -180,11 +180,16 @@ static bool obm__next(
                 );
             } while (i2 == i1);
         }
-        if (pos == NULL) { dist_sq = obm__dist_sq(i1, i2, w); }
+        if (pos == NULL) {
+            dist_sq = obm__dist_sq(obm_x(i1), obm_y(i2), obm_x(i2), obm_y(i2));
+        }
         else {
             dist_sq = (
-                obm__dist_sq(i1pos, i2, w)
-                + obm__dist_sq(pos[i2], i1, w)
+                obm__dist_sq(x, y, obm_x(i2), obm_y(i2))
+                + obm__dist_sq(
+                    obm_x(pos[i2]), obm_y(pos[i2]),
+                    obm_x(i1), obm_y(i2)
+                )
             ) >> 1;
         }
         if (dist_sq > maxdist_sq && maxdist_sq != 0) { continue; }
