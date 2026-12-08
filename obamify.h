@@ -116,10 +116,10 @@ OBM_DEF bool obm_next(
 #endif
 
 /* misc. macros */
-#define obm_randrange(x, y) (obm_rand() % (y - (x) + 1) + x)
+#define obm_randrange(x, y) (obm_rand() % ((y) - (x) + 1) + (x))
 #define obm_x(i, w) ((i) % (w))
 #define obm_y(i, w) ((i) / (w))
-#define obm_i(x, y, w) ((y) * (w) + x)
+#define obm_i(x, y, w) ((y) * (w) + (x))
 #define obm_r(clr) (((clr) >> 16) & 0xFF)
 #define obm_g(clr) (((clr) >> 8) & 0xFF)
 #define obm_b(clr) ((clr) & 0xFF)
