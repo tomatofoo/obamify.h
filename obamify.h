@@ -181,14 +181,17 @@ static bool obm__next(
             } while (i2 == i1);
         }
         if (pos == NULL) {
-            dist_sq = obm__dist_sq(obm_x(i1), obm_y(i2), obm_x(i2), obm_y(i2));
+            dist_sq = obm__dist_sq(
+                obm_x(i1, w), obm_y(i2, w),
+                obm_x(i2, w), obm_y(i2, w)
+            );
         }
         else {
             dist_sq = (
-                obm__dist_sq(x, y, obm_x(i2), obm_y(i2))
+                obm__dist_sq(x, y, obm_x(i2, w), obm_y(i2, w))
                 + obm__dist_sq(
-                    obm_x(pos[i2]), obm_y(pos[i2]),
-                    obm_x(i1), obm_y(i2)
+                    obm_x(pos[i2], w), obm_y(pos[i2], w),
+                    obm_x(i1, w), obm_y(i2, w)
                 )
             ) >> 1;
         }
