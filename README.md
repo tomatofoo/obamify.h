@@ -72,17 +72,20 @@ typedef struct obm_swap {
 /* create a new obm_data object
  * - mallocs a buffer of (w * h) size_t
  * - copies source buffer to destination buffer
+ *
+ * src: source buffer, cannot be NULL
+ * dst: destination buffer, can be same as source buffer, cannot be NULL
+ * w, h: dimensions
+ *
  * returns the new data object or NULL on error
  */
-obm_data *obm_new(
-    uint32_t *src, /* source buffer, cannot be NULL */
-    uint32_t *dst, /* destination buffer to write to, cannot be NULL */
-    int w, int h /* dimensions */
-);
+obm_data *obm_new(uint32_t *src, uint32_t *dst, int w, int h);
 
 /* destroy an obm_data object
  * - frees pos buffer
  * - frees pointer itself
+ *
+ * data: data object, can be NULL
  */
 void *obm_destroy(obm_data *data);
 
@@ -90,28 +93,43 @@ void *obm_destroy(obm_data *data);
  * - writes to data object to update state
  * - writes to data object's destination buffer
  * - iterates n times to check for a swap that gets closer to target buffer
+ *
+ * cfg: config
+ * data: data object, cannot be NULL
+ * tgt: target buffer, cannot be NULL
+ * n: number of swaps to check
+ * swap: pointer to swap struct, can be NULL
+ *
  * returns true on success or false on error
  */
 bool obm_next(
-    obm_config cfg, /* config */
-    obm_data *data, /* data, cannot be NULL */
-    const uint32_t *tgt, /* target buffer, cannot be NULL */
-    size_t n, /* number of swaps to check */
-    obm_swap *swap /* pointer to swap struct to write to, can be NULL */
+    obm_config cfg,
+    obm_data *data,
+    const uint32_t *tgt,
+    size_t n,
+    obm_swap *swap
 );
 
 /* run one iteration ad-hoc
  * - doesn't keep track of state using a data object (hence "adhoc")
  * - writes to swap struct
+ *
+ * cfg: config
+ * src: source buffer, cannot be NULL
+ * tgt: target buffer, cannot be NULL
+ * w, h: dimensions
+ * n: number of swaps to check
+ * swap: ponter to swap struct, cannot be NuLL
+ *
  * returns true on success or false on error
  */
 bool obm_adhoc(
-    obm_config cfg, /* config */
-    const uint32_t *src, /* source buffer, cannot be NULL */
-    const uint32_t *tgt, /* target buffer, cannot be NULL */
-    int w, int h, /* dimensions */
-    size_t n, /* number of swaps to check */
-    obm_swap *swap /* pointer to swap struct to write to, cannot be NULL */
+    obm_config cfg,
+    const uint32_t *src,
+    const uint32_t *tgt,
+    int w, int h,
+    size_t n,
+    obm_swap *swap
 );
 
 ```
