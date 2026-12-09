@@ -16,8 +16,10 @@ Then, clone this repository, `cd` into the directory, and compile `demo.c` with
 ```bash
 git clone https://github.com/tomatofoo/obamify.h
 cd obamify.h
-cc 
+cc -lSDL3 -lSDL3_image demo.c
 ```
+
+The output file should be in `a.out` or whatever you specified with `-o`.
 
 ## API
 This library is in the style of 
