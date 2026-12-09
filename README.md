@@ -8,6 +8,17 @@ image will use 39 GiB of RAM) and is super slow.
 - Support for any 32-bit framebuffer (if using SDL, that is
 `SDL_PIXELFORMAT_ARGB8888`)
 
+## Demo
+To run the demo, install the `SDL3` and `SDL3_image` development packages. 
+Then, clone this repository, `cd` into the directory, and compile `demo.c` with
+`-lSDL3 -lSDL3_image`:
+
+```bash
+git clone https://github.com/tomatofoo/obamify.h
+cd obamify.h
+cc 
+```
+
 ## API
 This library is in the style of 
 [stb single-header libraries](https://github.com/nothings/stb). Define 
@@ -92,7 +103,7 @@ void *obm_destroy(obm_data *data);
 /* run one iteration
  * - writes to data object to update state
  * - writes to data object's destination buffer
- * - iterates n times to check for a swap that gets closer to target buffer
+ * - iterates n times to check for the best swap
  *
  * cfg: config
  * data: data object, cannot be NULL

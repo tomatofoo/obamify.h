@@ -166,6 +166,7 @@ int main(int argc, char **argv) {
         for (size_t i = 0; i < 1e2; i++) {
             obm_next(cfg, data, tgtbuf, N, NULL);
         }
+
         SDL_ClearSurface(surface, 0, 0, 0, 1);
         SDL_BlitSurfaceScaled(src, NULL, surface, NULL, SDL_SCALEMODE_NEAREST);
         SDL_UpdateWindowSurface(window);
