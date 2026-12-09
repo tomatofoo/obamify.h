@@ -102,7 +102,7 @@ bool obm_next(
 
 /* run one iteration ad-hoc
  * - doesn't keep track of state using a data object (hence "adhoc")
- * - only writes to swap struct
+ * - writes to swap struct
  * returns true on success or false on error
  */
 bool obm_adhoc(
