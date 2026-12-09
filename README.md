@@ -71,7 +71,7 @@ typedef struct obm_swap {
 /* create a new obm_data object
  * - mallocs a buffer of (w * h) size_t
  * - copies source buffer to destination buffer
- * returns the new data object or NULL on error */
+ * returns the new data object or NULL on error
  */
 obm_data *obm_new(
     uint32_t *src, /* source buffer, cannot be NULL */
