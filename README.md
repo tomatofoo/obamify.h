@@ -50,7 +50,7 @@ typedef struct obm_config {
     uint32_t maxdist; /* max distance a pixel can move, or 0 for no limit */
 } obm_config;
 
-typdef struct obm_data {
+typedef struct obm_data {
     int w; /* width */
     int h; /* height */
     int a; /* area (w * h) */
