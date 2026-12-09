@@ -67,7 +67,6 @@ typedef struct obm_swap {
 /* function prototypes */
 OBM_DEF obm_data *obm_new(uint32_t *src, uint32_t *dst, int w, int h);
 OBM_DEF void obm_destroy(obm_data *obm_new);
-OBM_DEF uint32_t *obm_hungarian(obm_config, obm_data *data, uint32_t *tgt);
 OBM_DEF bool obm_adhoc(
     obm_config config,
     uint32_t *src,
@@ -238,15 +237,6 @@ OBM_DEF void obm_destroy(obm_data *data) {
     if (data == NULL) { return; }
     obm_free(data->pos);
     obm_free(data);
-}
-
-OBM_DEF uint32_t *obm_hungarian(
-    obm_config config, obm_data *data, uint32_t *tgt
-) {
-    if (data == NULL) { return NULL; }
-    return NULL;
-
-    return data->dst;
 }
 
 OBM_DEF bool obm_adhoc(
