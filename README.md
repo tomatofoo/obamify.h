@@ -6,7 +6,7 @@ image will use 39 GiB of RAM) and is super slow.
 ## Features
 - Iterative heuristic pixel-swap algorithm
 - Support for any 32-bit framebuffer (if using SDL, that is
-SDL_PIXELFORMAT_ARGB8888)
+`SDL_PIXELFORMAT_ARGB8888`)
 
 ## API
 This library is in the style of stb single-header libraries. Define 
@@ -34,12 +34,12 @@ implementation in.
 #endif
 
 #define obm_randrange(x, y) (obm_rand() % ((y) - (x) + 1) + (x))
-#define obm_x(i, w) ((i) % (w))
-#define obm_y(i, w) ((i) / (w))
-#define obm_i(x, y, w) ((y) * (w) + (x))
-#define obm_r(clr) (((clr) >> 16) & 0xFF)
-#define obm_g(clr) (((clr) >> 8) & 0xFF)
-#define obm_b(clr) ((clr) & 0xFF)
+#define obm_x(i, w) ((i) % (w)) /* get x from index and width */
+#define obm_y(i, w) ((i) / (w)) /* get y from index and width */
+#define obm_i(x, y, w) ((y) * (w) + (x)) /* get index from x, y, and width */
+#define obm_r(clr) (((clr) >> 16) & 0xFF) /* get red from color */
+#define obm_g(clr) (((clr) >> 8) & 0xFF) /* get green from color */
+#define obm_b(clr) ((clr) & 0xFF) /* get blue from color */
 ```
 
 ### Structs
