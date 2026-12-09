@@ -1,9 +1,10 @@
 # obamify.h
 ![Demo](/images/demo.png)
 
-Spu7nix's obamify but as a single-header C99 library. This does not support the
-Hungarian algorithm version of the original program, as that uses WAY too much 
-space (a 320x320 image will use 39 GiB of RAM) and is super slow.
+[Spu7nix's obamify](https://github.com/Spu7Nix/obamify/) but as a single-header
+C99 library. This does not support the Hungarian algorithm version of the 
+original program, as that uses WAY too much space (a 320x320 image will use 39 
+GiB of RAM) and is super slow.
 
 ## Features
 - Iterative heuristic pixel-swap algorithm
