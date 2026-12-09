@@ -42,10 +42,10 @@ typedef struct obm_config {
 typedef struct obm_data {
     int w;
     int h;
+    int a;
     uint32_t *src;
     uint32_t *dst;
     size_t *pos;
-    int a;
 } obm_data;
 
 typedef struct obm_swap {
@@ -66,11 +66,11 @@ typedef struct obm_swap {
 
 /* function prototypes */
 OBM_DEF obm_data *obm_new(uint32_t *src, uint32_t *dst, int w, int h);
-OBM_DEF void obm_destroy(obm_data *obm_new);
+OBM_DEF void obm_destroy(obm_data *data);
 OBM_DEF bool obm_adhoc(
     obm_config cfg,
-    uint32_t *src,
-    uint32_t *tgt,
+    const uint32_t *src,
+    const uint32_t *tgt,
     int w, int h,
     size_t n,
     obm_swap *swap
@@ -78,7 +78,7 @@ OBM_DEF bool obm_adhoc(
 OBM_DEF bool obm_next(
     obm_config cfg,
     obm_data *data,
-    uint32_t *tgt,
+    const uint32_t *tgt,
     size_t n,
     obm_swap *swap
 );
@@ -143,14 +143,13 @@ static uint64_t obm__dist_sq(int x1, int y1, int x2, int y2) {
 
 static bool obm__next(
     obm_config *cfg,
-    uint32_t *src,
-    uint32_t *tgt,
+    const uint32_t *src,
+    const uint32_t *tgt,
     size_t *pos,
     int w, int h, int a,
     size_t n,
     obm_swap *swap
 ) {
-    /* FIXME: figure out why the same src and tgt images still morph the src */
     size_t i1 = obm_rand() % a;
     size_t i2;
     uint32_t clrdist_sq;
@@ -228,6 +227,7 @@ OBM_DEF obm_data *obm_new(uint32_t *src, uint32_t *dst, int w, int h) {
     data->a = w * h;
     data->src = src;
     data->dst = dst;
+    for (size_t i = 0; i < data->a; i++) { dst[i] = src[i]; }
     data->pos = NULL;
 
     return data;
@@ -241,8 +241,8 @@ OBM_DEF void obm_destroy(obm_data *data) {
 
 OBM_DEF bool obm_adhoc(
     obm_config cfg,
-    uint32_t *src,
-    uint32_t *tgt,
+    const uint32_t *src,
+    const uint32_t *tgt,
     int w, int h,
     size_t n,
     obm_swap *swap
@@ -260,7 +260,7 @@ OBM_DEF bool obm_adhoc(
 OBM_DEF bool obm_next(
     obm_config cfg,
     obm_data *data,
-    uint32_t *tgt,
+    const uint32_t *tgt,
     size_t n,
     obm_swap *swap
 ) {
