@@ -45,8 +45,8 @@ implementation in.
 ### Structs
 ```C
 typedef struct obm_config {
-    OBM_FPT c; /* weighting for color distance */
-    OBM_FPT d; /* weighting for euclidean distance */
+    OBM_FPT c; /* cost weight for color distance */
+    OBM_FPT d; /* cost weight for euclidean distance */
     uint32_t maxdist; /* max distance a pixel can move, or 0 for no limit */
 } obm_config;
 
