@@ -9,7 +9,8 @@ image will use 39 GiB of RAM) and is super slow.
 `SDL_PIXELFORMAT_ARGB8888`)
 
 ## API
-This library is in the style of stb single-header libraries. Define 
+This library is in the style of 
+[stb single-header libraries](https://github.com/nothings/stb). Define 
 `#OBAMIFY_H_IMPLEMENTATION` in the file you want to include the 
 implementation in.
 ### Macros
