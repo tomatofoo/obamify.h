@@ -68,7 +68,7 @@ typedef struct obm_swap {
 OBM_DEF obm_data *obm_new(uint32_t *src, uint32_t *dst, int w, int h);
 OBM_DEF void obm_destroy(obm_data *obm_new);
 OBM_DEF bool obm_adhoc(
-    obm_config config,
+    obm_config cfg,
     uint32_t *src,
     uint32_t *tgt,
     int w, int h,
@@ -76,7 +76,7 @@ OBM_DEF bool obm_adhoc(
     obm_swap *swap
 );
 OBM_DEF bool obm_next(
-    obm_config config,
+    obm_config cfg,
     obm_data *data,
     uint32_t *tgt,
     size_t n,
@@ -142,7 +142,7 @@ static uint64_t obm__dist_sq(int x1, int y1, int x2, int y2) {
 }
 
 static bool obm__next(
-    obm_config *config,
+    obm_config *cfg,
     uint32_t *src,
     uint32_t *tgt,
     size_t *pos,
@@ -155,7 +155,7 @@ static bool obm__next(
     size_t i2;
     uint32_t clrdist_sq;
     uint64_t dist_sq;
-    uint64_t maxdist_sq = config->maxdist * config->maxdist;
+    uint64_t maxdist_sq = cfg->maxdist * cfg->maxdist;
     OBM_FPT cost;
     OBM_FPT mincost = 0;
     size_t best;
@@ -168,12 +168,12 @@ static bool obm__next(
             do {
                 i2 = obm_i(
                     obm_randrange(
-                        obm__max(x - config->maxdist, 0),
-                        obm__min(x + config->maxdist, w - 1)
+                        obm__max(x - cfg->maxdist, 0),
+                        obm__min(x + cfg->maxdist, w - 1)
                     ),
                     obm_randrange(
-                        obm__max(y - config->maxdist, 0),
-                        obm__min(y + config->maxdist, h - 1)
+                        obm__max(y - cfg->maxdist, 0),
+                        obm__min(y + cfg->maxdist, h - 1)
                     ),
                     w
                 );
@@ -203,7 +203,7 @@ static bool obm__next(
             + obm__clrdist_sq(src[i2], tgt[i2])
             <= clrdist_sq
         ) { continue; }
-        cost = config->c * clrdist_sq + config->d * dist_sq;
+        cost = cfg->c * clrdist_sq + cfg->d * dist_sq;
         if (cost < mincost || mincost == 0) {
             mincost = cost;
             best = i2;
@@ -240,7 +240,7 @@ OBM_DEF void obm_destroy(obm_data *data) {
 }
 
 OBM_DEF bool obm_adhoc(
-    obm_config config,
+    obm_config cfg,
     uint32_t *src,
     uint32_t *tgt,
     int w, int h,
@@ -250,7 +250,7 @@ OBM_DEF bool obm_adhoc(
     if (src == NULL) { return false; }
     if (tgt == NULL) { return false; }
     if (swap == NULL) { return false; }
-    if (!obm__next(&config, src, tgt, NULL, w, h, w * h, n, swap)) {
+    if (!obm__next(&cfg, src, tgt, NULL, w, h, w * h, n, swap)) {
         return false;
     }
 
@@ -258,7 +258,7 @@ OBM_DEF bool obm_adhoc(
 }
 
 OBM_DEF bool obm_next(
-    obm_config config,
+    obm_config cfg,
     obm_data *data,
     uint32_t *tgt,
     size_t n,
@@ -275,13 +275,7 @@ OBM_DEF bool obm_next(
     obm_swap sw;
     if (swap == NULL) { swap = &sw; }
     if (!obm__next(
-        &config,
-        data->dst,
-        tgt,
-        data->pos,
-        data->w, data->h, data->a,
-        n,
-        swap
+        &cfg, data->dst, tgt, data->pos, data->w, data->h, data->a, n, swap
     )) { return false; }
 
     size_t temp = data->pos[swap->i1];
