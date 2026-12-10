@@ -13,6 +13,7 @@
 
 #define W 256
 #define H 256
+#define B 1e2
 #define N 1e1
 
 static SDL_Window *window;
@@ -163,10 +164,12 @@ int main(int argc, char **argv) {
             }
         }
     
-        for (size_t i = 0; i < 1e2; i++) {
+        /* update */
+        for (size_t i = 0; i < B; i++) {
             obm_next(cfg, data, tgtbuf, N, NULL);
         }
-
+        
+        /* render */
         SDL_ClearSurface(surface, 0, 0, 0, 1);
         SDL_BlitSurfaceScaled(src, NULL, surface, NULL, SDL_SCALEMODE_NEAREST);
         SDL_UpdateWindowSurface(window);
