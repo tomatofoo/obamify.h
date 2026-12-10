@@ -33,7 +33,7 @@ SDL_Surface *load(const char *path) {
         return NULL;
     }
     SDL_DestroySurface(src);
-    src = SDL_ConvertSurface(surf, SDL_PIXELFORMAT_ARGB8888);
+    src = SDL_ConvertSurface(surf, SDL_PIXELFORMAT_XRGB8888);
     if (src == NULL) {
         SDL_LogError(
             SDL_LOG_CATEGORY_VIDEO,

@@ -9,7 +9,7 @@ GiB of RAM) and is super slow.
 ## Features
 - Iterative heuristic pixel-swap algorithm
 - Support for any 32-bit RGB framebuffer (if using SDL, that is
-`SDL_PIXELFORMAT_ARGB8888`)
+`SDL_PIXELFORMAT_XRGB8888`)
 
 ## Demo
 To run the demo, install the `SDL3` and `SDL3_image` development packages. 
