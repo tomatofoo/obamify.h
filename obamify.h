@@ -1,3 +1,5 @@
+/* obamify.h v0.1.0 */
+
 /*
     MIT License
 
@@ -21,6 +23,7 @@
     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
     SOFTWARE.
 */
+
 
 #ifndef INCLUDE_OBAMIFY_H
 #define INCLUDE_OBAMIFY_H
